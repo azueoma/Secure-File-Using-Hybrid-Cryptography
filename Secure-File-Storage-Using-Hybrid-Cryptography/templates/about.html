@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}About OPEN!SECURITY{% endblock %}
+
+{% block head %}
+  <!-- Additional styles or scripts specific to about.html -->
+  <style>
+    body {
+      background-image: url('https://media.tenor.com/w2WYZuHWZw0AAAAM/coded-data.gif');
+      background-size: cover; /* This keeps the aspect ratio of the image */
+      background-repeat: no-repeat; /* Prevents the image from repeating */
+      background-attachment: fixed; /* Keeps the background fixed when scrolling */
+    }
+  </style>
+{% endblock %}
+
+{% block content %}
+  <!-- Background Video -->
+  <video
+    src="{{ url_for('static', filename='CRITSECURITY.mp4') }}"
+    class="absolute bottom-0 md:-bottom-5 xl:bottom-0 w-full h-full object-cover opacity-20"
+    autoplay
+    muted
+    loop
+  ></video>
+
+  <!-- Main Container -->
+  <div class="rounded-2xl hover:shadow-2xl transform duration-300 p-10 mx-5 sm:mx-20 lg:mx-40 relative backdrop-filter backdrop-blur-lg bg-opacity-90">
+    <!-- Content Section -->
+    <div class="m-10 sm:mx-20 lg:mx-40 text-center">
+      <h1 class="text-3xl md:text-4xl lg:text-5xl mt-10 font-bold text-white">
+        OPEN<span>!</span>SECURITY
+      </h1>
+      <h2 class="lg:text-lg mt-2 text-white">
+        Secure File Storage Using <em>Hybr!d Cryptography</em>
+      </h2>
+      <br /><br />
+
+      <div
+        class="h-64 overflow-y-scroll border border-white border-opacity-25 text-left px-3 sm:px-4 md:px-10 xl:px-20 mb-5 bg-black bg-opacity-50 rounded-md text-white"
+      >
+        <p class="mt-12 mb-5">
+          <strong>Objective:</strong> To achieve a platform users can rely on for storing files on the cloud using hybrid cryptography.
+        </p>
+        <p class="mb-5"><strong>Methodology:</strong></p>
+        <ol class="mb-5 list-decimal pl-5">
+          <li>Load the file on the server. It can be any type of file.</li>
+          <li>Dividing the uploaded file into N parts depending on the fixed block size.</li>
+          <li>Encrypting all the sub-files using different algorithms in a round-robin fashion.</li>
+          <li>
+            Keys for the algorithms are stored in a file, which is encrypted and provided as a public key to the user.
+          </li>
+        </ol>
+        <p>To restore:</p>
+        <ol class="mb-10 list-decimal pl-5">
+          <li>Load the key (.pem file) on the server from the sender.</li>
+          <li>Decrypt the keys of the algorithms.</li>
+          <li>Decrypt all N subfiles using the same algorithms.</li>
+          <li>Combine all N subfiles to form the original file.</li>
+        </ol>
+      </div>
+
+      <!-- Back Button -->
+      <div class="flex justify-center">
+        <a href="{{ url_for('index') }}" class="py-2 px-4 bg-blue-500 text-white rounded-md shadow hover:bg-blue-600 transition-transform duration-200 hover:-translate-y-1">
+          Back to Home
+        </a>
+      </div>
+    </div>
+  </div>
+{% endblock %}

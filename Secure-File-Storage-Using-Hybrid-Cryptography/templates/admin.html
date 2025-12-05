@@ -1,0 +1,51 @@
+<!-- templates/admin.html -->
+
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+  <h1 class="text-3xl font-bold mb-6 text-center text-white">Admin Dashboard</h1>
+  
+  <div class="overflow-x-auto">
+    <table class="min-w-full bg-white bg-opacity-20 backdrop-filter backdrop-blur-lg">
+      <thead>
+        <tr>
+          <th class="py-2 px-4 border-b">ID</th>
+          <th class="py-2 px-4 border-b">Username</th>
+          <th class="py-2 px-4 border-b">Role</th>
+          <th class="py-2 px-4 border-b">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for user in users %}
+          <tr>
+            <td class="py-2 px-4 border-b">{{ user.id }}</td>
+            <td class="py-2 px-4 border-b">{{ user.username }}</td>
+            <td class="py-2 px-4 border-b">{{ user.role }}</td>
+            <td class="py-2 px-4 border-b">
+              {% if user.role != 'admin' %}
+                <a href="{{ url_for('promote_user', user_id=user.id) }}">
+                  <button class="bg-green-500 text-white px-3 py-1 rounded mr-2 hover:bg-green-600 transition duration-200">Promote to Admin</button>
+                </a>
+              {% else %}
+                <a href="{{ url_for('demote_user', user_id=user.id) }}">
+                  <button class="bg-yellow-500 text-white px-3 py-1 rounded mr-2 hover:bg-yellow-600 transition duration-200">Demote to User</button>
+                </a>
+              {% endif %}
+              <a href="{{ url_for('delete_user', user_id=user.id) }}">
+                <button class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600 transition duration-200">Delete User</button>
+              </a>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="mt-6 text-center">
+    <a href="{{ url_for('index') }}" class="py-2 px-4 bg-blue-500 text-white rounded-md shadow hover:bg-blue-600 transition-transform duration-200 hover:-translate-y-1">
+      Back to Home
+    </a>
+  </div>
+{% endblock %}

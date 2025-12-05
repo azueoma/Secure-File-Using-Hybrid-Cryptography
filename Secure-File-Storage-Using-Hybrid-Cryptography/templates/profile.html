@@ -1,0 +1,24 @@
+<!-- templates/profile.html -->
+
+{% extends "base.html" %}
+
+{% block title %}Profile - OPEN!SECURITY{% endblock %}
+
+{% block content %}
+  <div class="max-w-3xl mx-auto mt-16">
+    <h1 class="text-4xl font-bold mb-6 text-center text-white">User Profile</h1>
+    <div class="bg-white bg-opacity-20 p-6 rounded-lg">
+      <p class="text-xl"><strong>Username:</strong> {{ username }}</p>
+      <p class="text-xl"><strong>Role:</strong> {{ 'Admin' if role == 'admin' else 'User' }}</p>
+      <!-- Add more user-specific information here -->
+      
+      <div class="mt-4">
+        <a href="{{ url_for('logout') }}">
+          <button class="py-2 px-4 bg-red-500 text-white rounded-md shadow hover:bg-red-600 transition duration-200">
+            Logout
+          </button>
+        </a>
+      </div>
+    </div>
+  </div>
+{% endblock %}

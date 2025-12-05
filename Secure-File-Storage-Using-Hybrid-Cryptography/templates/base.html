@@ -1,0 +1,87 @@
+<!-- templates/base.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />           
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon" />
+    
+    <!-- Tailwind CSS -->
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='styles/tailwind.min.css') }}"
+    />
+    
+    <title>{% block title %}OPEN!SECURITY{% endblock %}</title>
+    
+    {% block head %}{% endblock %}
+  </head>
+
+  <body style="margin: 0; font-family: Arial, sans-serif; background-image: url('https://png.pngtree.com/thumb_back/fw800/background/20231218/pngtree-cyber-security-geometric-light-effect-blue-technology-banner-image_15518963.png'); background-size: cover;">
+
+  <body class="bg-gradient-to-br from-blue-500 to-purple-700 text-[#f2ebe9]">
+
+    <!-- Fixed Navigation Bar -->
+    <nav class="bg-gray-800 bg-opacity-75 p-4 fixed w-full top-0 left-0 z-50 h-16">
+      <div class="container mx-auto flex justify-between items-center h-full">
+        <!-- Logo or Title -->
+        <a href="{{ url_for('index') }}" class="text-white font-bold text-white">OPEN!SECURITY</a>
+        
+        <!-- Navigation Links -->
+        <div class="space-x-4">
+          <a href="{{ url_for('index') }}" class="text-gray-300 hover:text-white">Home</a>
+          <a href="{{ url_for('about') }}" class="text-gray-300 hover:text-white">About</a>
+          
+          {% if 'user_id' in session %}
+            {% if session.get('role') == 'admin' %}
+              <a href="{{ url_for('admin_dashboard') }}" class="text-gray-300 hover:text-white">Admin Dashboard</a>
+            {% endif %}
+            <a href="{{ url_for('profile') }}" class="text-gray-300 hover:text-white">Profile</a>
+            <a href="{{ url_for('logout') }}" class="text-gray-300 hover:text-white">Logout</a>
+          {% else %}
+            <a href="{{ url_for('login') }}" class="text-gray-300 hover:text-white">Login</a>
+            <a href="{{ url_for('register') }}" class="text-gray-300 hover:text-white">Register</a>
+          {% endif %}
+        </div>
+      </div>
+    </nav>
+    
+    <!-- Flash Messages -->
+    <div class="container mx-auto mt-20">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="mb-4 p-4 rounded-md 
+                {% if category == 'success' %}
+                  bg-green-500 text-white
+                {% elif category == 'danger' %}
+                  bg-red-500 text-white
+                {% elif category == 'warning' %}
+                  bg-yellow-500 text-black
+                {% else %}
+                  bg-blue-500 text-white
+                {% endif %}
+              ">
+              {{ message }}
+            </div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+    </div>
+    
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 mt-16 mb-12">
+      {% block content %}{% endblock %}
+    </div>
+    
+    <!-- Fixed Footer -->
+    <footer class="bg-gray-800 bg-opacity-75 p-4 fixed bottom-0 left-0 w-full z-50 h-12">
+      <div class="container mx-auto text-center text-gray-400 flex items-center justify-center h-full">
+        &copy; {{ 2024 }} OPEN!SECURITY All rights reserved.
+      </div>
+    </footer>
+    
+  </body>
+</html>

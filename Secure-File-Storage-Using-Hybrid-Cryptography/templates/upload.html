@@ -1,0 +1,33 @@
+<!-- templates/upload.html -->
+
+{% extends "base.html" %}
+
+{% block title %}Upload File - OPEN!SECURITY{% endblock %}
+
+{% block content %}
+  <div class="w-full max-w-md mx-auto mt-16">
+    <h2 class="text-2xl font-bold mb-6 text-center text-white">Upload Your File</h2>
+    
+    <form method="POST" action="{{ url_for('upload_file') }}" enctype="multipart/form-data" class="bg-white bg-opacity-20 p-6 rounded-lg">
+      {{ form.hidden_tag() }}  <!-- CSRF Token -->
+      
+      <div class="mb-4">
+        {{ form.file.label(class="block text-left mb-2 font-semibold") }}
+        {{ form.file(class="w-full p-2 border rounded-md bg-gray-800 text-white") }}
+        {% for error in form.file.errors %}
+          <span class="text-red-500 text-sm">{{ error }}</span>
+        {% endfor %}
+      </div>
+      
+      <div class="flex flex-col md:flex-row items-center space-y-4 md:space-y-0 md:space-x-4">
+        <!-- Upload File Button -->
+        {{ form.submit(class="py-2 px-4 bg-blue-500 text-white rounded-md shadow hover:bg-blue-600 transition-transform duration-200 hover:-translate-y-1") }}
+        
+        <!-- Back to Home Button -->
+        <a href="{{ url_for('index') }}" class="py-2 px-4 bg-blue-500 text-white rounded-md shadow hover:bg-blue-600 transition-transform duration-200 hover:-translate-y-1">
+          Back to Home
+        </a>
+      </div>
+    </form>
+  </div>
+{% endblock %}
